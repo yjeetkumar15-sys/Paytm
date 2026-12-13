@@ -1,1 +1,18 @@
+I've finished the database schema and server code, and I'm now writing the config files and the website page.
 
+I've built the site as a full project with real Razorpay payments. I have not run it against Supabase or Razorpay, so it is untested end to end. I only checked that the code has no syntax errors.
+
+**What's included**
+- **`index.html`**: the white-and-blue, mobile-first site in English and Hindi. It covers the homepage, plans (₹99, ₹199, ₹499), payment methods, FAQ and contact details. It also has register, login and password reset, the user dashboard, the admin panel, receipt download, and the five legal pages.
+- **`pay.js`, `webhook.js`, `shared.js`**: the server code. Prices are fixed on the server, and payments are checked by signature and then confirmed directly with Razorpay. The webhook is signature-verified, and refunds are admin-only.
+- **`schema.sql`**: the database tables and access rules. Browsers can only read their own data and can never write payment records.
+- **`README.md`**: the step-by-step guide for deploying from an Android phone, using Supabase, GitHub, Netlify and Razorpay.
+
+**Things to know**
+- **Test mode first:** nothing is simulated. Use Razorpay Test Mode until your account is approved, and only then switch to live keys.
+- **UPI AutoPay:** it only works once Razorpay Subscriptions is enabled on your account and you add the three plan IDs. Until then the button says "not configured". The checkbox for the customer's consent is built in.
+- **Costs:** Supabase, Netlify and GitHub are free within limits. Razorpay charges a fee plus GST on every successful payment, and the rates differ by method, so check razorpay.com/pricing.
+- **Not included:** admin editing or suspending users, and invoices with GST numbers. Expired subscriptions show as expired in the app but are not updated in the database.
+- **Legal pages:** these are template text, so have a lawyer review them before launch.
+
+Start with `README.md`. For the deployment, create each file in GitHub using the exact names listed in Step 2 of the README, because the folder paths matter.
